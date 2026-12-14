@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Powered Fraud Detection Platform</title>
+<meta name="description" content="Real-time transaction fraud scoring with an explainable machine learning model, review queue, transaction checker and model performance. Runs fully in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">Fraud Shield <span>demo platform</span></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-tab="live">Live monitor</button>
+    <button role="tab" aria-selected="false" data-tab="check">Check a transaction</button>
+    <button role="tab" aria-selected="false" data-tab="perf">Model performance</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="tab-live" class="tab">
+    <div class="controls">
+      <button id="toggle" class="btn primary" type="button">Pause</button>
+      <label>Fraud in traffic <input id="rate" type="range" min="1" max="20" value="8"> <output id="rateval">8%</output></label>
+      <button id="sc-test" class="btn" type="button">Simulate card testing</button>
+      <button id="sc-ato" class="btn" type="button">Simulate account takeover</button>
+    </div>
+    <div id="kpis" class="kpis"></div>
+    <div class="live-grid">
+      <div class="card"><h2>Transaction stream</h2><div class="scroll"><table id="stream"></table></div>
+        <p class="small">Review at 40+ risk, block at 80+. All transactions are synthetic.</p></div>
+      <div class="card"><h2>Review queue</h2><div id="queue"></div><p id="resolved" class="small"></p></div>
+    </div>
+  </section>
+
+  <section id="tab-check" class="tab" hidden>
+    <h1>Check a transaction</h1>
+    <div class="check-grid">
+      <div class="card"><div class="form" id="form">
+        <label>Amount (₹)<input id="f-amount" type="number" min="1" value="3200"></label>
+        <label>Customer's usual spend (₹)<input id="f-avg" type="number" min="1" value="3000"></label>
+        <label>Hour of day (0 to 23)<input id="f-hour" type="number" min="0" max="23" value="14"></label>
+        <label>Location<select id="f-country"></select></label>
+        <label>Category<select id="f-cat"></select></label>
+        <label>Transactions in last hour<input id="f-vel" type="number" min="0" max="20" value="0"></label>
+        <label>Failed attempts<input id="f-fail" type="number" min="0" max="10" value="0"></label>
+        <label class="ck"><input id="f-dev" type="checkbox"> New device</label>
+        <label class="ck"><input id="f-cnp" type="checkbox"> Card not present (online)</label>
+        <label class="ck"><input id="f-acc" type="checkbox"> Account under 30 days old</label>
+      </div>
+      <div class="actions"><button id="run" class="btn primary" type="button">Check transaction</button>
+        <button id="p-ok" class="btn" type="button">Typical purchase</button><button id="p-bad" class="btn" type="button">Suspicious example</button></div></div>
+      <div class="card" id="result" aria-live="polite"><p class="muted">Fill in the details and select Check transaction.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-perf" class="tab" hidden>
+    <h1>Model performance</h1>
+    <p class="muted" id="perfinfo"></p>
+    <div class="controls"><label>Flag transactions with risk score at or above <input id="th" type="range" min="10" max="95" step="5" value="50"> <output id="thval">50</output></label></div>
+    <div id="pkpis" class="kpis"></div>
+    <div class="two">
+      <div class="card"><h2>Score distribution (test set)</h2><div id="hist" class="chart"></div>
+        <div class="legend"><span class="sw l"></span>Legitimate <span class="sw f"></span>Fraud <span class="small">dashed line = threshold</span></div></div>
+      <div class="card"><h2>Confusion matrix</h2><table id="cm"></table><div id="money" class="small"></div></div>
+    </div>
+    <div class="card"><h2>What the model learned</h2><div id="imp"></div>
+      <p class="small">Standardised logistic regression coefficients. Red raises the risk score, green lowers it.</p></div>
+  </section>
+</main>
+<footer class="wrap foot">All data is synthetic and generated in your browser. Not for real fraud decisions. MIT license.</footer>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
